@@ -12,6 +12,7 @@
     "player": "node tools/player.ts",
     "check": "node tools/check.ts",
     "assemble": "node tools/assemble.ts",
+    "stage": "node tools/stage.ts",
     "preview": "node tools/serve.ts",
     "test": "node --test test/*.test.ts",
     "typecheck": "node node_modules/typescript/bin/tsc -p ."
