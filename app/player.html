@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+    <title>Places</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #102328;
+        --lime: #daff86;
+        --paper: #f7f6ef;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        overscroll-behavior: none;
+        user-select: none;
+        -webkit-user-select: none;
+        background: var(--ink);
+        color: var(--paper);
+        font:
+          15px/1.42 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      canvas,
+      #menu,
+      #busy,
+      #hud {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+      }
+      #menu,
+      #busy {
+        display: flex;
+        background: #0d2026;
+        background: radial-gradient(90% 130% at 15% 115%, #304c47, #102328 71%);
+        overflow: auto;
+        touch-action: pan-y;
+        padding: max(26px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right))
+          max(26px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
+      }
+      button {
+        cursor: pointer;
+        color: inherit;
+        font: inherit;
+        font-size: 14px;
+        background: #ffffff10;
+        border: 1px solid #ffffff30;
+        border-radius: 60px;
+        min-height: 40px;
+        padding: 8px 17px;
+        font-weight: 550;
+        touch-action: manipulation;
+      }
+      button:hover {
+        background: #ffffff29;
+      }
+      button:disabled {
+        opacity: 0.42;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--lime);
+        outline-offset: 3px;
+      }
+      button.main,
+      .chosen {
+        background: var(--lime);
+        color: var(--ink);
+        border-color: var(--lime);
+      }
+      button.main:hover,
+      .chosen:hover {
+        background: #edffbe;
+      }
+      .panel {
+        width: min(925px, 100%);
+        margin: auto;
+      }
+      .head,
+      .row,
+      .end {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .head,
+      .end {
+        justify-content: space-between;
+      }
+      .head {
+        padding-bottom: 22px;
+        border-bottom: 1px solid #ffffff29;
+      }
+      #storage,
+      .small,
+      #limits,
+      #location,
+      #detail,
+      #keys {
+        color: #c8d3d3;
+        font-size: 13px;
+      }
+      .logo {
+        font-size: 23px;
+        font-weight: 600;
+        letter-spacing: -0.05em;
+      }
+      .logo span {
+        color: var(--lime);
+        margin-right: 7px;
+      }
+      .title {
+        color: var(--lime);
+        font:
+          600 11px/1.4 ui-monospace,
+          monospace;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2 {
+        font:
+          normal clamp(38px, 5vw, 68px)/1.08 Georgia,
+          "Times New Roman",
+          serif;
+        letter-spacing: -0.045em;
+      }
+      h1 {
+        margin: 12px 0;
+      }
+      h2 {
+        font-size: clamp(30px, 3.2vw, 50px);
+        margin: 18px 0;
+      }
+      #body {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 42px;
+        align-items: center;
+        margin: 32px 0;
+      }
+      #photo {
+        width: 100%;
+        aspect-ratio: 1.55;
+        object-fit: cover;
+        border-radius: 15px;
+        background: #1c3333;
+        margin-bottom: 13px;
+      }
+      #limits,
+      #notice {
+        margin: 14px 0;
+      }
+      #notice {
+        color: #fff4c8;
+      }
+      #main {
+        min-height: 47px;
+      }
+      #stops,
+      #packActions {
+        gap: 7px;
+      }
+      #stops button,
+      #packActions button,
+      .end button {
+        font-size: 13px;
+        padding: 6px 13px;
+        min-height: 34px;
+      }
+      .end {
+        border-top: 1px solid #ffffff2e;
+        padding-top: 18px;
+      }
+      #legal {
+        white-space: pre-line;
+        line-height: 1.5;
+        margin-top: 15px;
+        overflow-wrap: anywhere;
+        font-size: 12px;
+        color: #c8d3d3;
+      }
+      #busy .panel {
+        max-width: 510px;
+      }
+      #track {
+        height: 6px;
+        border-radius: 5px;
+        overflow: hidden;
+        background: #ffffff29;
+        margin: 14px 0 19px;
+      }
+      #fill {
+        width: 0;
+        height: 100%;
+        background: var(--lime);
+      }
+      #cancel {
+        margin-top: 18px;
+      }
+      #hud {
+        pointer-events: none;
+        background:
+          linear-gradient(180deg, #03121a75, transparent 110px), linear-gradient(0deg, #03121ac2, transparent 120px);
+        padding: max(20px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) 18px
+          max(22px, env(safe-area-inset-left));
+      }
+      #hud button,
+      #touch button {
+        pointer-events: auto;
+        font-size: 13px;
+        min-height: 36px;
+        padding: 6px 14px;
+        background: #0e2028ba;
+      }
+      #hud .chosen {
+        background: var(--lime);
+      }
+      #flight {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      #status {
+        position: absolute;
+        left: max(22px, env(safe-area-inset-left));
+        bottom: max(20px, env(safe-area-inset-bottom));
+        text-shadow: 0 1px 5px #0008;
+      }
+      #current {
+        display: block;
+        font-weight: 500;
+        font-size: 24px;
+        letter-spacing: -0.03em;
+      }
+      #score {
+        font-size: 15px;
+        color: var(--lime);
+        margin: 5px 0;
+        font-variant-numeric: tabular-nums;
+      }
+      #touch {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        touch-action: none;
+      }
+      #touch button {
+        width: 56px;
+        height: 52px;
+        border-radius: 50%;
+        touch-action: none;
+        font-size: 20px;
+      }
+      #lift {
+        position: absolute;
+        bottom: 105px;
+        right: max(20px, env(safe-area-inset-right));
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      #joy {
+        position: absolute;
+        bottom: 105px;
+        left: max(20px, env(safe-area-inset-left));
+        background: #14232a60;
+        border: 1px solid #ffffffb0;
+        border-radius: 50%;
+        width: 116px;
+        height: 116px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: auto;
+        touch-action: none;
+      }
+      #joy i {
+        width: 49px;
+        height: 49px;
+        border-radius: 50%;
+        background: #fffc;
+      }
+      @media (max-width: 720px) {
+        #body {
+          display: block;
+          margin: 16px 0;
+        }
+        #photo {
+          height: 142px;
+          margin: 0 0 8px;
+        }
+        #actions {
+          margin-top: 16px;
+        }
+        .head {
+          padding-bottom: 12px;
+        }
+        .end {
+          padding-top: 12px;
+        }
+        h1 {
+          margin: 6px 0;
+        }
+        .row {
+          gap: 6px;
+        }
+        #keys {
+          display: none;
+        }
+        #hud button {
+          font-size: 12px;
+          padding: 6px 11px;
+        }
+      }
+      @media (max-height: 490px) {
+        #body {
+          margin: 12px 0;
+          gap: 26px;
+        }
+        #photo {
+          height: 110px;
+        }
+        #lift,
+        #joy {
+          bottom: 65px;
+        }
+        #keys {
+          display: none;
+        }
+        .head,
+        .end {
+          padding: 4px 0;
+        }
+        #menu {
+          padding-block: 12px;
+        }
+        h1 {
+          font-size: 31px;
+          margin: 3px 0;
+        }
+        #limits,
+        #notice {
+          margin: 6px 0;
+        }
+      }
+      /* Leave the corner clear for the host menu and for display cutouts. */
+      #flight,
+      .head {
+        padding-inline-end: 64px;
+      }
+      @media (max-width: 960px) {
+        #location {
+          display: none;
+        }
+        #flight .row {
+          gap: 5px;
+        }
+        #hud #flight button {
+          padding-inline: 10px;
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <section id="menu">
+      <div class="panel">
+        <div class="head">
+          <div class="logo"><span>▲</span>Places</div>
+          <div id="storage">Opening your library…</div>
+        </div>
+        <div id="body">
+          <div>
+            <img id="photo" alt="" hidden />
+            <div class="end">
+              <button id="prev">← Prev</button><span id="ordinal" class="small"></span
+              ><button id="next">Next →</button>
+            </div>
+          </div>
+          <div id="actions">
+            <div id="region" class="title">Installed on this device</div>
+            <h1 id="city">Your places</h1>
+            <div id="stops" class="row"></div>
+            <p id="limits"></p>
+            <p id="notice" role="status"></p>
+            <div class="row" id="packActions">
+              <button id="main" type="button" class="main" disabled>Loading…</button
+              ><button id="update" hidden>Repair</button><button id="remove" hidden>Remove</button
+              ><button id="keep" hidden>Keep</button>
+            </div>
+          </div>
+        </div>
+        <div class="end">
+          <span class="small" id="selectionKeys">← → Places &nbsp; ↑ ↓ Views &nbsp; Enter Select</span>
+          <div class="row">
+            <button id="clear" hidden>Clear unfinished downloads</button><button id="details">Credits</button>
+          </div>
+        </div>
+        <div id="legal" hidden></div>
+      </div>
+    </section>
+    <section id="busy" hidden>
+      <div class="panel">
+        <div id="preparing" class="title">Preparing</div>
+        <h2 id="stage">Starting…</h2>
+        <div class="end"><span id="detail"></span><b id="percent">0%</b></div>
+        <div id="track"><div id="fill"></div></div>
+        <p id="remaining" class="small"></p>
+        <button id="cancel">Cancel</button>
+      </div>
+    </section>
+    <section id="hud" hidden>
+      <div id="flight">
+        <div class="row"><button id="back">← Library</button><span id="location"></span></div>
+        <div class="row">
+          <button id="fly">Free flight</button><button id="tour">Tour</button><button id="rings">Rings</button
+          ><button id="aim">Aim</button><button id="time">Daylight</button><button id="start">Reset</button>
+        </div>
+      </div>
+      <div id="status">
+        <b id="current"></b>
+        <p id="score"></p>
+        <p id="keys"></p>
+      </div>
+      <div id="touch" hidden>
+        <div id="joy"><i></i></div>
+        <div id="lift">
+          <button id="raise" aria-label="Ascend">↑</button><button id="lower" aria-label="Descend">↓</button>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

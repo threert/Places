@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "catalog.v1.json",
+  "title": "Collection of reviewed releases v1",
+  "type": "object", "additionalProperties": false,
+  "required": ["format", "entries"],
+  "properties": {
+    "format": { "const": "catalog/1" },
+    "entries": {
+      "type": "array", "minItems": 1, "maxItems": 64,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["digest", "release"],
+        "properties": {
+          "digest": { "$ref": "surface.v1.json#/definitions/hash" },
+          "release": { "$ref": "release.v1.json" }
+        }
+      }
+    }
+  }
+}

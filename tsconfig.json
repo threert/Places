@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "target": "es2023", "module": "esnext", "moduleResolution": "bundler",
+    "lib": ["es2023", "dom", "dom.iterable"], "types": ["node", "@webgpu/types"],
+    "strict": true, "noEmit": true, "skipLibCheck": true,
+    "allowImportingTsExtensions": true, "resolveJsonModule": true,
+    "verbatimModuleSyntax": true, "erasableSyntaxOnly": true, "isolatedModules": true
+  },
+  "include": ["app", "web", "kit", "tools", "test", "adapters", "node_modules/@threert/three/src/virtual/addons.d.ts"]
+}

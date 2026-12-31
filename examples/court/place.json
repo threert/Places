@@ -1,0 +1,20 @@
+{
+  "format": "places/1",
+  "id": "atelier/court",
+  "version": 1,
+  "title": "Sun Court",
+  "region": "Fictional study",
+  "origin": { "latitude": 0, "longitude": 0, "elevation": 0, "bearing": 0 },
+  "credits": [
+    { "by": "Example author", "terms": "Original procedural geometry for the Places sample", "url": "https://example.org/atelier/court" }
+  ],
+  "source": "surface/1",
+  "views": [
+    { "key": "arcade", "title": "The colonnade", "bounds": [-12, -9, 12, 14],
+      "eye": [3, 1.68, 11], "yaw": 348, "pitch": 4, "hour": 16.5 }
+  ],
+  "native": {
+    "bounds": [-36, -36, 36, 36], "ceiling": 100, "activities": ["fly", "tour", "rings"],
+    "route": [[0, 7, 10], [16, 11, -6], [0, 18, -23], [-19, 9, -4]]
+  }
+}

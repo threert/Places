@@ -1,0 +1,8 @@
+node_modules/
+out/
+.cache/
+.stage*/
+.DS_Store
+*.tmp
+.env*
+app/directory/

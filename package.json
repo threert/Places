@@ -1,0 +1,22 @@
+{
+  "name": "places",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Portable place releases, a static preview publisher and an offline player",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "setup": "node tools/setup.ts",
+    "build": "node tools/build.ts",
+    "inspect": "node tools/inspect.ts",
+    "player": "node tools/player.ts",
+    "check": "node tools/check.ts",
+    "assemble": "node tools/assemble.ts",
+    "preview": "node tools/serve.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "node node_modules/typescript/bin/tsc -p ."
+  },
+  "dependencies": {
+    "ajv": "^8.17.1"
+  }
+}
