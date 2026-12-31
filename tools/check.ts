@@ -1,5 +1,5 @@
 import { chromium, webkit, type Browser, type Page } from "playwright-core";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import assert from "node:assert/strict";
 import { listings } from "./list.ts";
@@ -284,6 +284,30 @@ async function checkStills(browser: Browser, tag: string) {
     await page.close();
   }
 }
+
+// The native host lays out the library on a 960 × 540 stage before scaling it.
+async function checkLibrary(browser: Browser) {
+  const covers: Record<string, string> = JSON.parse(readFileSync("out/player/directory/covers.json", "utf8"));
+  const cover = Object.values(covers)[0];
+  if (!cover) return;
+  const page = await browser.newPage({ viewport: { width: 960, height: 540 } });
+  try {
+    await page.setContent(readFileSync("out/player/index.html", "utf8"));
+    await page.evaluate(async (src) => {
+      const photo = document.querySelector<HTMLImageElement>("#photo")!;
+      photo.src = src;
+      photo.hidden = false;
+      await photo.decode();
+    }, cover);
+    assert(
+      await page.locator("#menu").evaluate((menu) => menu.scrollHeight <= menu.clientHeight),
+      "The library cover pushes the controls below the native viewport",
+    );
+  } finally {
+    await page.close();
+  }
+}
+
 let safari: Browser | undefined;
 try {
   const home = await chrome.newPage({ locale: "zh-CN", viewport: { width: 1360, height: 900 } });
@@ -331,6 +355,8 @@ try {
   await probe(safari, entry, sample, { name: "webkit", phone: true, webkit: true });
   await checkStills(chrome, "chrome");
   await checkStills(safari, "webkit");
+  await checkLibrary(chrome);
+  await checkLibrary(safari);
   console.log("Local web checks passed");
 } finally {
   writeFileSync(join(dir, "web.json"), JSON.stringify(out, null, 2));
