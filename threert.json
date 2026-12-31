@@ -10,8 +10,8 @@
   "html": "app/player.html",
   "renderer": "webgpu",
   "resolution": 900,
-  "package": "https://places.invalid/player/v1/",
-  "web": "https://places.invalid/",
+  "package": "https://places.threert.app/player/v1/",
+  "web": "https://places.threert.app/",
   "input": {
     "keyboard": { "needs": ["input.text","input.pointer"] },
     "gamepad": { "needs": ["input.buttons","input.analog.left","input.analog.right"] },

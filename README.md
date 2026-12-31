@@ -2,9 +2,11 @@
 
 Share a short walk on the web. Pick up the same view in a native player, prepare a larger district once and fly it offline.
 
-This is a local reference implementation of a location publishing system. It includes a data format, a reviewed collection builder, an English web gallery and one ThreeRT player. [Tokyo](https://github.com/threert/TokyoRT) and [Edinburgh](https://github.com/threert/EdinburghRT) come from separate repositories. [Sun Court](examples/court) is an original, very small contributor example with no engine dependency.
+Places is a reference implementation of a location publishing system. It includes a data format, a reviewed collection builder, an English web gallery and one ThreeRT player. [Tokyo](https://github.com/threert/TokyoRT) and [Edinburgh](https://github.com/threert/EdinburghRT) come from separate repositories. [Sun Court](examples/court) is an original, very small contributor example with no engine dependency.
 
-This repository supports local builds. Hosted walks and the public player package have not been deployed. The `.invalid` addresses in `threert.json` are placeholders.
+[Browse Places](https://places.threert.app/) · [Shibuya Crossing](https://places.threert.app/p/threert/tokyo/crossing/) · [Royal Mile](https://places.threert.app/p/threert/edinburgh/royal-mile/) · [Download ThreeRT](https://threert.dev/download/)
+
+To install a district, open a walk and choose **Open district in Places**. You can also add `https://github.com/threert/Places` to the ThreeRT library. The first download includes only the player and directory. Choose **Download & prepare** for a location to keep on this device.
 
 ## What belongs where
 
@@ -76,9 +78,17 @@ The builder checks every approved submission, computes a navigation field, tests
 | `out/player/` | A single player package. Only the files indexed in `files.json` are required at boot. The sibling `releases/` and `objects/` directories are optional downloads. |
 | `out/code/`, `out/native/`, `out/webdata/`, `out/captures/` and `.cache/` | Build intermediates. They may contain old revisions. Distribute only the two final outputs. |
 
-Use `PLACES_SOURCES` for an alternate reviewed array, `PLACES_PLAYER` for the player's owner/repository, `PLACES_ORIGIN` for the intended HTTPS web origin, `PORT` for a local port and `QA` for the browser test output. Keep the same environment for the build and its checks. The default package origin, `https://places.invalid/player/v1/`, is reserved for local tests. Public links require a reachable player repository, a real package origin, a compatible client and a coordinated directory release. Do not advertise a new view until its player directory is available. Retain referenced immutable objects for supported earlier releases.
+Use `PLACES_SOURCES` for an alternate reviewed array, `PLACES_PLAYER` for the player's owner/repository, `PLACES_ORIGIN` for the intended HTTPS web origin, `PORT` for a local port and `QA` for the browser test output. Keep the same environment for the build and its checks. Public links require a reachable player repository, a real package origin, a compatible client and a coordinated directory release. Do not advertise a new view until its player directory is available. Retain referenced immutable objects for supported earlier releases.
 
 A fresh checkout can build the example without Tokyo's city bake or Edinburgh's source data. The full collection needs both approved exports. Web visitors never bake either city.
+
+## Publish the gallery and player
+
+After building the reviewed collection, run `npm run stage` and `npm run check`. The staging command gets the canonical origin from [threert.json](threert.json) and combines the web gallery with the matching `/player/v1/` package in `out/public/`. It does not publish anything.
+
+The [hosting configuration](publish/wrangler.jsonc) serves the gallery with directory indexes. The [package handler](publish/worker.ts) serves the original bytes at each native URL, including `index.html`, without redirects. The release descriptors and data blocks use their SHA-256 hashes as filenames. The client revalidates the player and directory when they change.
+
+To host a fork, set your own `web` and `package` addresses, `PLACES_PLAYER` and hosting routes before staging. Publish only the final directory. An authorized publisher can use `wrangler deploy --config publish/wrangler.jsonc` for a single release of both outputs.
 
 ## Controls and limits
 
