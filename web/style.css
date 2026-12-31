@@ -733,16 +733,39 @@ dialog .credit {
   font-size: 15px;
 }
 #native .install {
-  margin-top: 24px;
-  padding-top: 16px;
-  border-top: 1px solid #14292e22;
+  margin-top: -10px;
+  border-bottom: 1px solid var(--line);
   font-size: 14px;
   color: var(--muted);
 }
 #native .install a {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
+  margin-left: 4px;
   gap: 5px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 480px), (max-height: 740px) {
+  #native {
+    max-height: 92svh;
+    padding: 22px;
+  }
+  #native h2 {
+    font-size: clamp(30px, 9vw, 38px);
+    margin: 14px 0 6px;
+  }
+  #native h3 {
+    margin-top: 14px;
+  }
+  #native p {
+    margin: 6px 0 10px;
+  }
+  #native .stack {
+    margin-top: 10px;
+  }
 }
 
 /* The still switch is separate from live movement and the time slider. */
