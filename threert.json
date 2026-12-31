@@ -11,6 +11,7 @@
   "renderer": "webgpu",
   "resolution": 900,
   "package": "https://places.threert.app/player/v1/",
+  "poster": "docs/shibuya-crossing.jpg",
   "web": "https://places.threert.app/",
   "input": {
     "keyboard": { "needs": ["input.text","input.pointer"] },

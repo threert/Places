@@ -97,3 +97,9 @@ To host a fork, set your own `web` and `package` addresses, `PLACES_PLAYER` and 
 - In flight, use WASD and Q/E, drag or use the arrows to look, Shift to accelerate, T for a tour, G for rings, M to face the next ring, F to resume flight, L for light presets and B for the library. The controls also support touch and a standard gamepad.
 - The player renders local districts with WebGPU, dynamic lights and shadows. Flight is bounded by each package. The original project's larger streaming world and hybrid renderer are separate experiences.
 - Version 1 is a curated collection with manual review and up to 64 active entries per catalog. It does not include a hosted submission service, payment system or global geospatial index. Each pack has its own local frame. There is no continuous flight between independent origins.
+
+## Library cover
+
+The [cover](docs/shibuya-crossing.jpg) shows [Shibuya Crossing in Places](https://places.threert.app/p/threert/tokyo/crossing/), adapted from [TokyoRT](https://github.com/threert/TokyoRT/blob/main/docs/DEVELOPMENT.md#data-and-asset-credits) with [Project PLATEAU](https://www.mlit.go.jp/plateau/) building surveys, [GSI Japan](https://maps.gsi.go.jp/) terrain, © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and Poly Haven materials.
+
+Vehicle geometry and materials adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) include [Peter_D’s Mercedes E Class W212](https://sketchfab.com/3d-models/119c5e10733142b197aa53b86f6aeb04), [Casacade Models’ Suzuki Swift](https://sketchfab.com/3d-models/218c3c0c6afd4d0eb343bd50d8868fd0) and [Nissan France’s Micra](https://sketchfab.com/3d-models/66aa00a8fd2c44498d1541c399df3673).
