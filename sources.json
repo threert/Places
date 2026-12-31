@@ -1,0 +1,26 @@
+[
+  {
+    "id": "threert/tokyo",
+    "closeups": [
+      { "view": "crossing", "x": -18, "z": -25, "yaw": 331, "pitch": 3 },
+      { "view": "bridge", "x": 40, "z": -5, "yaw": 58, "pitch": 5 }
+    ],
+    "application": {
+      "name": "TokyoRT",
+      "description": "Open the original project for citywide streaming and real-time lighting. This is a separate download."
+    },
+    "repository": "https://github.com/threert/TokyoRT",
+    "commit": "ff28c43c9f46f43829361a96a553593ec9620eb1",
+    "digest": "00aa9bc33a78f54c67993ca86d3558c70d6970e22f42d6a337cb88a0d78c9031"
+  },
+  {
+    "id": "threert/edinburgh",
+    "closeups": [
+      { "view": "royal-mile", "x": -31, "z": -318, "yaw": 46, "pitch": 19 },
+      { "view": "high-street", "x": 9, "z": -316, "yaw": 50, "pitch": 8 }
+    ],
+    "repository": "https://github.com/threert/EdinburghRT",
+    "commit": "a34cc1c3af7663e9f24411ff931583c35d96cb6e",
+    "digest": "e185c3836fbe0a72b5d072cd4eae72c26f58599ae075c5ed7c12624b3bb0aa5a"
+  }
+]

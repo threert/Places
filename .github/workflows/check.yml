@@ -1,0 +1,47 @@
+name: Check Places
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: Places
+          persist-credentials: false
+      - name: Read the player adapter revision
+        id: engine
+        run: |
+          revision=$(cat Places/tools/engine.rev)
+          [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
+          echo "sha=$revision" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          repository: meshy-dev/ThreeRT
+          ref: ${{ steps.engine.outputs.sha }}
+          path: ThreeRT
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Install the reference toolchain
+        working-directory: Places
+        run: |
+          npm ci --ignore-scripts --prefix ../ThreeRT
+          npm ci --ignore-scripts
+          npm run setup -- ../ThreeRT
+      - name: Typecheck, test and inspect the standalone example
+        working-directory: Places
+        run: |
+          npm run typecheck
+          npm test
+          node examples/court/export.ts
+          node tools/inspect.ts out/example https://example.org/atelier/court "$(git rev-parse HEAD)"

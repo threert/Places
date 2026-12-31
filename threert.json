@@ -1,0 +1,26 @@
+{
+  "name": "Places",
+  "id": "app.threert.places",
+  "version": "0.1.0",
+  "build": 1,
+  "description": "Choose a place, prepare its detailed geometry on this device, then fly, take a tour or run a ring course.",
+  "root": "app",
+  "assets": "app/directory",
+  "entry": "app/native.ts",
+  "html": "app/player.html",
+  "renderer": "webgpu",
+  "resolution": 900,
+  "package": "https://places.invalid/player/v1/",
+  "web": "https://places.invalid/",
+  "input": {
+    "keyboard": { "needs": ["input.text","input.pointer"] },
+    "gamepad": { "needs": ["input.buttons","input.analog.left","input.analog.right"] },
+    "touch": { "needs": ["input.touch"], "controls": "page" }
+  },
+  "controls": { "gamepad": "standard" },
+  "guide": {
+    "hint": "Choose a place to install or play. Fly with the left stick. Use the right stick to look.",
+    "start": "Select a location, download its data and wait for the local bake. Installed packs remain available offline.",
+    "rows": [["Left stick / Right stick", "Move / Look"], ["A / B", "Select / Library"], ["X / Y", "Tour / Rings"], ["LT / RT", "Down / Up"]]
+  }
+}
