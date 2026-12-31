@@ -143,12 +143,13 @@ ${more.map((s, i) => nearby(place, s, i)).join("")}<a class="secondary" href="/#
 <dialog id="native"><form method="dialog"><button class="close" aria-label="Close">×</button></form>
 <span class="label">${city} · ThreeRT</span><h2>Explore further</h2>
 <p>This web walk covers ${Math.round(c - a)} × ${Math.round(d - b)} m.</p>
+<div class="install">Need the app? ${out("https://threert.dev/download/", "Get ThreeRT")}</div>
 ${files.homepage ? "" : '<p class="local">Local build. These links need the matching client and project builds. Public access is not enabled yet.</p>'}
 <h3>Places · ${Math.round(r - l)} × ${Math.round(h - t)} m</h3>
 <p>Download ${mb(bytes)} and prepare the district on your device. ${place.native.activities.includes("rings") ? "Fly offline or try the ring course." : "Fly offline after setup."}</p>
 <div class="stack">${button}</div>
 ${original}
-<div class="install">${out("https://threert.dev/download/", "Get the ThreeRT client")}</div></dialog>
+</dialog>
 <dialog id="about"><form method="dialog"><button class="close" aria-label="Close">×</button></form>
 <span class="label">${city} · ${where}</span><h2>${cap}</h2>
 <p>Drag to look. Walk with WASD or the touch stick. Hold Shift to move faster. Use the arrow keys to turn and Home to reset.</p>

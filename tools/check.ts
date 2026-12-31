@@ -177,6 +177,21 @@ async function probe(browser: Browser, target: typeof entry, view: typeof sample
     );
     await page.locator("header [data-open=native]").click();
     assert(await page.locator("#native").isVisible());
+    const install = page.locator("#native .install a");
+    assert.equal(await install.getAttribute("href"), "https://threert.dev/download/");
+    if (phone) {
+      const size = page.viewportSize()!;
+      await page.setViewportSize({ width: 360, height: 640 });
+      assert(
+        await install.evaluate((a) => {
+          const link = a.getBoundingClientRect();
+          const panel = a.closest("dialog")!.getBoundingClientRect();
+          return link.top >= Math.max(panel.top, 0) && link.bottom <= Math.min(panel.bottom, innerHeight);
+        }),
+        "The download link should be visible without scrolling on a small phone",
+      );
+      await page.setViewportSize(size);
+    }
     const original = page.locator("#native .original a");
     if (target.application) {
       assert.equal(
